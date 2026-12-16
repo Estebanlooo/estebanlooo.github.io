@@ -1,871 +1,406 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - THEVENIN Esteban</title>
-    <style>
-        /* --- RESET ET BASE --- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0a0a0a;
-            color: #e0e0e0;
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
-
-        /* --- BACKGROUND EFFECTS --- */
-        #cursor, #cursor-trail { display: none; } 
-
-        #particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-            opacity: 0.3;
-        }
-
-        .particle {
-            position: absolute;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 50%;
-            animation: float 20s infinite ease-in-out;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) translateX(0); }
-            50% { transform: translateY(-50px) translateX(-50px); }
-        }
-
-        /* --- NAVIGATION --- */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 20px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            background: rgba(10, 10, 10, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .logo { font-size: 24px; font-weight: bold; color: #ffffff; }
-
-        .nav-links { 
-            display: flex; 
-            list-style: none; 
-            gap: 30px; 
-        }
-        .nav-links a { color: #e0e0e0; text-decoration: none; transition: 0.3s; position: relative; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #ffffff;
-            transition: width 0.3s;
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* --- MENU HAMBURGER (Ajout) --- */
-        .burger {
-            display: none; /* Caché par défaut */
-            cursor: pointer;
-        }
-        .burger div {
-            width: 25px;
-            height: 3px;
-            background-color: #ffffff;
-            margin: 5px;
-            transition: all 0.3s ease;
-        }
-        /* Animation du hamburger en croix */
-        .toggle .line1 {
-            transform: rotate(-45deg) translate(-5px, 6px);
-        }
-        .toggle .line2 {
-            opacity: 0;
-        }
-        .toggle .line3 {
-            transform: rotate(45deg) translate(-5px, -6px);
-        }
-        @keyframes navLinkFade {
-            from {
-                opacity: 0;
-                transform: translateX(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0px);
-            }
-        }
-
-
-        /* --- HERO SECTION --- */
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-content {
-            text-align: center;
-            opacity: 0;
-            animation: fadeInUp 1s forwards 0.5s;
-        }
-
-        @keyframes fadeInUp {
-            to { opacity: 1; transform: translateY(0); }
-            from { opacity: 0; transform: translateY(30px); }
-        }
-
-        .hero h1 { font-size: 72px; margin-bottom: 20px; color: #ffffff; }
-        
-        /* Texte de frappe Desktop */
-        .typing-text-desktop {
-            font-size: 24px;
-            color: #888;
-            margin-bottom: 40px;
-            border-right: 2px solid rgba(255, 255, 255, 0.6);
-            white-space: nowrap;
-            overflow: hidden;
-            display: inline-block;
-            animation: typing 3s steps(40) 1s forwards, blink 0.75s infinite;
-        }
-        .typing-text-mobile {
-            display: none; /* Caché par défaut */
-        }
-        
-        @keyframes typing { from { width: 0; } to { width: 100%; } }
-        @keyframes blink { 50% { border-color: transparent; } }
-
-        .cta-button {
-            padding: 15px 40px;
-            background: #ffffff;
-            border: none;
-            color: #0a0a0a;
-            font-size: 16px;
-            font-weight: 700;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: all 0.3s;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .cta-button:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); }
-
-        /* --- GLOBAL SECTION STYLES --- */
-        section {
-            padding: 100px 50px;
-            position: relative;
-            z-index: 2;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        h2 {
-            font-size: 42px;
-            margin-bottom: 60px;
-            text-align: center;
-            color: #ffffff;
-            position: relative;
-            display: inline-block;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        
-        h2::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 3px;
-            background: #fff;
-            margin: 15px auto 0;
-        }
-
-        /* --- SOCIAL LINKS --- */
-        .social-links { 
-            display: flex; 
-            justify-content: center; 
-            gap: 20px; 
-            margin-top: 40px;
-            flex-wrap: wrap;
-        }
-        .social-link {
-            width: 60px;
-            height: 60px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ffffff;
-            text-decoration: none;
-            transition: all 0.3s;
-            cursor: pointer;
-        }
-
-        .social-link:hover {
-            background: #ffffff;
-            color: #0a0a0a;
-            transform: scale(1.05);
-            border-color: #ffffff;
-        }
-
-        .social-img { 
-            width: 30px; 
-            height: 30px; 
-            object-fit: contain;
-            filter: invert(1);
-        }
-        
-        /* --- SECTION PARCOURS (TIMELINE) --- */
-        .timeline-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-        }
-
-        .timeline-column h3 {
-            color: #fff;
-            font-size: 24px;
-            margin-bottom: 30px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-            padding-bottom: 10px;
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-left: 30px;
-            margin-bottom: 40px;
-            border-left: 2px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -6px;
-            top: 0;
-            width: 10px;
-            height: 10px;
-            background: #fff;
-            border-radius: 50%;
-        }
-
-        .timeline-date { font-size: 13px; color: #fff; opacity: 0.6; font-weight: bold; text-transform: uppercase; display: block; margin-bottom: 5px; }
-        .timeline-title { font-size: 18px; color: #fff; font-weight: bold; margin-bottom: 5px; }
-        .timeline-loc { font-style: italic; color: #888; font-size: 14px; margin-bottom: 10px; }
-        .timeline-desc { color: #aaa; font-size: 15px; line-height: 1.5; }
-
-        /* --- SECTIONS SKILLS (RT & TRANSVERSAL) & PROJETS --- */
-        .skills-grid-layout, .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-        }
-
-        .skill-card, .project-static-card {
-            background: rgba(20, 20, 20, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            padding: 30px;
-            border-radius: 12px;
-            transition: transform 0.3s, background 0.3s;
-            position: relative; 
-            z-index: 5;
-        }
-
-        .skill-card:hover, .project-static-card:hover {
-            transform: translateY(-5px);
-            background: rgba(30, 30, 30, 0.8);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
-
-        /* --- STYLE IMAGE PROJET --- */
-        .project-image {
-            height: 150px; 
-            background: #1a1a2e;
-            overflow: hidden;
-            /* Retire le padding et s'étend jusqu'aux bords supérieurs de la carte */
-            margin: -30px -30px 20px -30px; 
-            border-top-left-radius: 11px; 
-            border-top-right-radius: 11px;
-        }
-        .project-image img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
-            display: block;
-        }
-
-        /* Ajustement du titre pour l'image */
-        .project-static-card h3 {
-            margin-top: 10px; 
-            color: #fff;
-            font-size: 22px;
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        
-        /* Suites des styles de carte */
-        .skill-main-desc, .project-static-card .project-desc-intro {
-            color: #ccc;
-            font-style: italic;
-            margin-bottom: 25px;
-            font-size: 14px;
-            line-height: 1.4;
-        }
-
-        .sub-skill-block {
-            margin-bottom: 20px;
-        }
-
-        .sub-skill-title, .project-static-card h4 {
-            color: #fff;
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-        }
-
-        .sub-skill-title::before, .project-static-card h4::before {
-            content: '▹';
-            margin-right: 8px;
-            color: #888;
-        }
-
-        .exp-list, .project-static-card ul {
-            margin-left: 20px;
-            list-style: none;
-            color: #999;
-        }
-
-        .exp-list li, .project-static-card ul li {
-            color: #999;
-            font-size: 13px;
-            margin-bottom: 4px;
-            position: relative;
-            padding-left: 10px;
-        }
-
-        .exp-list li::before, .project-static-card ul li::before {
-            content: '-';
-            position: absolute;
-            left: 0;
-            color: #555;
-        }
-        
-        /* Nettoyage des éléments modaux inutilisés */
-        .overlay { display: none; }
-        .project-card.expanded { display: none; }
-
-
-        /* --- FOOTER --- */
-        footer { text-align: center; padding: 40px; background: #050505; color: #555; font-size: 14px; margin-top: 50px; }
-
-        /* --- MOBILE MEDIA QUERY (Règles spécifiques pour petit écran) --- */
-        @media (max-width: 768px) {
-            
-            /* 1. Menu Hamburger */
-            nav { 
-                padding: 15px 20px; 
-                justify-content: space-between; 
-                flex-wrap: nowrap; 
-            }
-            .nav-links {
-                position: fixed;
-                right: 0;
-                top: 60px; /* Hauteur de la nav */
-                background: rgba(10, 10, 10, 0.95);
-                width: 60%; 
-                height: 90vh;
-                flex-direction: column;
-                align-items: center;
-                /* Position hors écran par défaut */
-                transform: translateX(100%); 
-                transition: transform 0.5s ease-in;
-                z-index: 999; 
-                border-left: 1px solid rgba(255, 255, 255, 0.1);
-                padding: 40px 0;
-                justify-content: flex-start;
-            }
-
-            .nav-active {
-                transform: translateX(0%);
-            }
-
-            .nav-links li {
-                opacity: 0; 
-                margin: 15px 0;
-            }
-
-            .burger {
-                display: block; 
-            }
-
-            /* 2. Liens Sociaux (Nouvelle disposition 4 en haut, 2 en bas) */
-            .social-links { 
-                display: grid;
-                grid-template-columns: repeat(4, 1fr); /* 4 colonnes */
-                gap: 15px;
-                max-width: 320px; /* Ajuster la largeur max pour 4 éléments */
-                margin: 40px auto; 
-            }
-            .social-link {
-                width: 50px; 
-                height: 50px;
-            }
-            /* Gérer la 5ème et 6ème icône pour qu'elles se placent sur la deuxième ligne au centre */
-            .social-links a:nth-child(5) {
-                grid-column: span 2; /* Prend 2 colonnes pour centrer */
-                justify-self: end; /* Aligner à droite pour le 5ème */
-            }
-            .social-links a:nth-child(6) {
-                grid-column: span 2; /* Prend 2 colonnes pour centrer */
-                justify-self: start; /* Aligner à gauche pour le 6ème */
-            }
-
-            /* 3. Centrage du contenu Hero */
-            .hero-content {
-                display: flex; /* Utiliser flexbox pour le centrage */
-                flex-direction: column; /* Organiser les éléments verticalement */
-                align-items: center; /* Centrer horizontalement */
-                text-align: center; /* Assurer que le texte reste centré */
-                padding: 0 20px; /* Ajouter un peu de padding pour éviter les bords */
-            }
-            
-            /* 4. Hero Text Adjustment */
-            .hero h1 { font-size: 36px; }
-            
-            /* Raccourcissement du texte dans la hero section */
-            .typing-text-desktop { 
-                display: none !important; 
-            }
-            .typing-text-mobile { 
-                font-size: 18px; /* Ajuster la taille pour le mobile */
-                color: #888;
-                margin-bottom: 40px;
-                display: inline-block !important; 
-                animation: none; 
-                border-right: none;
-                width: auto;
-            }
-            
-            /* Autres ajustements mobiles */
-            .hero p { font-size: 16px; }
-            .timeline-container { grid-template-columns: 1fr; }
-            section { padding: 60px 20px; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esteban Thevenin — Portfolio</title>
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 
-<div id="particles"></div>
-<div class="overlay" id="overlay"></div>
-
-<nav>
-    <div class="logo">PORTFOLIO</div>
-    <ul class="nav-links">
-        <li><a href="#accueil">Accueil</a></li>
-        <li><a href="#parcours">Parcours</a></li>
-        <li><a href="#rt-skills">Ingénieur RT</a></li>
-        <li><a href="#transversales">Transversales</a></li>
-        <li><a href="#projets">Projets</a></li>
-    </ul>
-    <div class="burger">
-        <div class="line1"></div>
-        <div class="line2"></div>
-        <div class="line3"></div>
-    </div>
-</nav>
-
-<section class="hero" id="accueil">
-    <div class="hero-content">
-        <h1>THEVENIN Esteban</h1>
-        <p class="typing-text-desktop">Étudiant ingénieur en réseaux et télécommunication</p>
-        <p class="typing-text-mobile">Réseau et Télécommunication</p> 
-        
-        <div class="social-links">
-            <a href="mailto:estebanthevenin@gmail.com" class="social-link"><img src="img/logo/mail.png" alt="mail" class="social-img"></a>
-            <a href="https://www.linkedin.com/in/esteban-thevenin-3b6a892a2/" class="social-link"><img src="img/logo/linkedin.png" alt="linkedin" class="social-img"></a>
-            <a href="https://github.com/Estebanlooo" class="social-link"><img src="img/logo/github.png" alt="github" class="social-img"></a>
-            <a href="https://soundcloud.com/user-969981820" class="social-link"><img src="img/logo/sound.png" alt="soundcloud" class="social-img"></a>
-            <a href="https://www.instagram.com/esteban.thevenin/" class="social-link"><img src="img/logo/instagram.png" alt="instagram" class="social-img"></a>
-            <a href="https://www.root-me.org/Esteban-910301?lang=fr#4843442b0968810f92edded40c51ed4d" class="social-link"><img src="img/logo/root.png" alt="root-me" class="social-img"></a>
+<div class="hero-pin sky-pin scene-rando">
+  <section class="hero">
+    <!-- La "caméra" contient toute la photo (plus haute que l'écran).
+         Au début on voit le haut (le ciel) ; en scrollant, la caméra
+         descend vers le chemin, comme si on baissait la tête.
+         arriere-plan.webp = paysage complet, derrière le prénom
+         premier-plan.webp = chemin + arbres détourés, arrive par le bas -->
+    <div class="camera">
+      <img class="photo photo-back" src="images/arriere-plan.webp" alt="Randonnée en montagne">
+      <div class="sky-title">
+        <h1>Esteban</h1>
+        <p>Étudiant ingénieur en Réseaux &amp; Télécommunications à l'UTT — passionné de cybersécurité, de musique et de développement.</p>
+        <div class="contact-icons" style="pointer-events:auto;">
+        <a href="mailto:estebanthevenin@gmail.com" title="Email"><img src="https://estebanlooo.github.io/img/logo/mail.png" alt="Email"></a>
+        <a href="https://www.linkedin.com/in/esteban-thevenin-3b6a892a2/" target="_blank" title="LinkedIn"><img src="https://estebanlooo.github.io/img/logo/linkedin.png" alt="LinkedIn"></a>
+        <a href="https://github.com/Estebanlooo" target="_blank" title="GitHub"><img src="https://estebanlooo.github.io/img/logo/github.png" alt="GitHub"></a>
+        <a href="https://soundcloud.com/user-969981820" target="_blank" title="SoundCloud"><img src="https://estebanlooo.github.io/img/logo/sound.png" alt="SoundCloud"></a>
+        <a href="https://www.instagram.com/esteban.thevenin/" target="_blank" title="Instagram"><img src="https://estebanlooo.github.io/img/logo/instagram.png" alt="Instagram"></a>
+        <a href="https://www.root-me.org/Esteban-910301?lang=fr" target="_blank" title="Root-Me"><img src="https://estebanlooo.github.io/img/logo/root.png" alt="Root-Me"></a>
         </div>
-        <br><br>
-        <button class="cta-button" onclick="document.getElementById('parcours').scrollIntoView()">Découvrir mon profil</button>
+      </div>
+      <!-- Premier plan + son reflet juste en dessous : l'image continue sous
+           l'accueil (vrai bas de la photo, puis miroir quand elle se termine). -->
+      <div class="photo photo-front">
+        <img src="images/premier-plan.webp" alt="">
+        <div class="photo-mirror"></div>
+      </div>
     </div>
+    <!-- Sous l'accueil : la photo qui continue devient de plus en plus floue
+         puis se fond dans le vert sapin #1E2617. -->
+    <div class="fade-below" aria-hidden="true">
+      <div class="blur b1"></div>
+      <div class="blur b2"></div>
+      <div class="blur b3"></div>
+      <div class="blur b4"></div>
+      <div class="blur b5"></div>
+      <div class="tint"></div>
+    </div>
+  </section>
+</div>
+<!-- ===================== ABOUT ===================== -->
+<section class="dark-transition blend-transition" id="about">
+  <h2>Un peu plus sur moi</h2>
+
+  <p class="about-text">
+    Passionné par les réseaux, la cybersécurité et la musique, j'aime comprendre comment les choses
+    fonctionnent en profondeur, qu'il s'agisse d'une architecture réseau, d'un système Linux ou d'un
+    morceau en train de se construire sur Ableton. J'apprécie les projets où il faut concevoir, mettre
+    les mains dans le code ou dans la technique, puis voir le résultat fonctionner concrètement.
+    <em>(texte à compléter/ajuster par la suite)</em>
+  </p>
+
+</section>
+<!-- ===================== PARCOURS : ciel de nuit + ville ===================== -->
+<div class="hero-pin sky-pin scene-ville">
+  <section class="hero">
+    <!-- Au-dessus de la scène : le haut du ciel continue vers le haut (reflet),
+         de plus en plus flou, et se fond dans le vert sapin de la section
+         précédente. On arrive donc dans le ciel par un fondu. -->
+    <div class="fade-above" aria-hidden="true">
+      <div class="blur b1"></div>
+      <div class="blur b2"></div>
+      <div class="blur b3"></div>
+      <div class="blur b4"></div>
+      <div class="blur b5"></div>
+      <div class="tint"></div>
+    </div>
+    <div class="camera">
+      <div class="sky-mirror"></div>
+      <img class="photo photo-back" src="images/ciel-arriere-plan.webp" alt="Ville de nuit">
+      <div class="sky-title">
+        <h1>Parcours &amp; expérience</h1>
+      </div>
+      <div class="photo photo-front">
+        <img src="images/ville-premier-plan.webp" alt="">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PARCOURS-GRAPHES ===================== -->
+<section class="dark-transition" id="parcours-graphes">
+
+  <!-- Chaque bloc : grand titre à gauche, frise centrée sur la page.
+       Les logos sont très légers et flous, en bas à droite de chaque étape. -->
+  <div class="timeline-block">
+    <h3 class="timeline-title">Formation</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="date">Depuis sept. 2023</div>
+        <div class="role">Ingénieur Réseaux &amp; Télécommunications</div>
+        <div class="place">Université de Technologie de Troyes (UTT) — spécialisation architecture réseau et cybersécurité</div>
+        <img class="tl-logo" src="images/logos/utt.webp" alt="" aria-hidden="true">
+      </div>
+      <div class="timeline-item">
+        <div class="date">À partir de mars 2027 · 6 mois</div>
+        <div class="role">Semestre à l'étranger</div>
+        <div class="place">Universidad Técnica Federico Santa María — Valparaíso, Chili</div>
+        <img class="tl-logo" src="images/logos/chile.webp" alt="" aria-hidden="true">
+      </div>
+      <div class="timeline-item">
+        <div class="date">Janv. – juin 2025</div>
+        <div class="role">Semestre à l'étranger, Génie Mécanique</div>
+        <div class="place">Cégep de Sherbrooke, Québec — immersion technique et culturelle</div>
+        <img class="tl-logo tl-logo--dark" src="images/logos/cegep.webp" alt="" aria-hidden="true">
+      </div>
+      <div class="timeline-item">
+        <div class="date">2023</div>
+        <div class="role">Baccalauréat général, mention Très Bien</div>
+        <div class="place">Lycée Polyvalent les Lombards</div>
+        <img class="tl-logo tl-logo--dark" src="images/logos/lombard.webp" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-block">
+    <h3 class="timeline-title">Expérience</h3>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="date">Depuis août 2026 · 6 mois</div>
+        <div class="role">Stage développeur full stack</div>
+        <div class="place">DarkFindr, startup — Paris · en tant qu'auto-entrepreneur</div>
+        <img class="tl-logo" src="images/logos/darkfindr.webp" alt="" aria-hidden="true">
+      </div>
+      <div class="timeline-item">
+        <div class="date">Depuis juil. 2024</div>
+        <div class="role">Auto-entrepreneur — Platinium</div>
+        <div class="place">Projet musical et événementiel : DJing, production et gestion de projet artistique</div>
+        <img class="tl-logo" src="images/logos/platinium.webp" alt="" aria-hidden="true">
+      </div>
+      <div class="timeline-item">
+        <div class="date">Janv. – juin 2026</div>
+        <div class="role">Vice-président</div>
+        <div class="place">Association Gala de l'Université de Technologie de Troyes</div>
+        <img class="tl-logo" src="images/logos/gala.webp" alt="" aria-hidden="true">
+      </div>
+      <div class="timeline-item">
+        <div class="date">Été 2025</div>
+        <div class="role">Vendeur conseil, Adidas Troyes</div>
+        <div class="place">Vente, gestion de stock et merchandising</div>
+        <img class="tl-logo" src="images/logos/adidas.webp" alt="" aria-hidden="true">
+      </div>
+    </div>
+  </div>
+
+</section>
+<div class="hero-pin" data-transition="zoom">
+  <section class="hero">
+    <img class="bg-image" src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1600&q=80" alt="Fibre optique">
+    <div class="title">
+      <h1>Compétence ingénieur RT</h1>
+    </div>
+    <img class="wave wave-1" src="images/nuage-1.png" alt="">
+    <img class="wave wave-2" src="images/nuage-2.png" alt="">
+    <img class="mountain mountain-1" src="images/montagne-b-1.png" alt="">
+    <img class="mountain mountain-2" src="images/montagne-b-2.png" alt="">
+  </section>
+</div>
+
+<!-- ===================== RT-COMPETENCES ===================== -->
+<section class="dark-transition" id="rt-competences">
+  
+  <div class="rt-part">
+    <h3>Conception</h3>
+    <p class="rt-intro">RT — Modélisation et conception des architectures matérielles, des services ou des applications distribuées d'une solution IT</p>
+    <div class="rt-sub">
+      <div class="rt-sub-title">Élaboration solution</div>
+      <ul><li>UE LO14 — Administration des systèmes Linux</li></ul>
+    </div>
+    <div class="rt-sub">
+      <div class="rt-sub-title">Proposition</div>
+      <ul><li>UE MM01 — Multimédia, du projet à la réalisation</li></ul>
+    </div>
+  </div>
+
+  <div class="rt-part">
+    <h3>Mise en œuvre</h3>
+    <p class="rt-intro">RT — Mise en œuvre d'une solution IT à partir d'une proposition de conception</p>
+    <div class="rt-sub">
+      <div class="rt-sub-title">Planification</div>
+      <ul><li>UE MM01 — Projet de création et d'implémentation d'un site web HTML/CSS</li></ul>
+    </div>
+    <div class="rt-sub">
+      <div class="rt-sub-title">Développement</div>
+      <ul>
+        <li>UE LO14 — Administration des systèmes Linux</li>
+        <li>UE NF06 — Programmation en C et Python : projet d'implémentation qui lit une base de données textuelle de clients pour charger dynamiquement leurs informations financières et personnelles dans la mémoire vive</li>
+      </ul>
+    </div>
+    <div class="rt-sub">
+      <div class="rt-sub-title">Documentation</div>
+      <ul>
+        <li>UE LO14</li>
+        <li>UE NF06</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rt-part">
+    <h3>Exploitation</h3>
+    <p class="rt-intro">RT — Exploitation et maintenance en production d'une solution IT</p>
+    <div class="rt-sub">
+      <div class="rt-sub-title">Administration</div>
+      <ul>
+        <li>UE LO14 — Administration des systèmes Linux</li>
+        <li>UE RE14 — Réseaux d'entreprises avancés</li>
+      </ul>
+    </div>
+    <div class="rt-sub">
+      <div class="rt-sub-title">Supervision</div>
+      <ul><li>Association HackUTT — Participation à des workshops d'introduction pratique à la cybersécurité</li></ul>
+    </div>
+    <div class="rt-sub">
+      <div class="rt-sub-title">Gestion dysfonctionnement</div>
+      <ul><li><em>(exemple d'expérience à préciser)</em></li></ul>
+    </div>
+  </div>
+
+  <div class="rt-part">
+    <h3>Évolution</h3>
+    <p class="rt-intro">RT — Réalisation de l'évolution d'une solution IT et accompagnement des différents acteurs impliqués</p>
+    <div class="rt-sub">
+      <div class="rt-sub-title">Mise à jour</div>
+      <ul><li>UE RE14 — Réseaux d'entreprises avancés — Travaux pratiques de configuration et gestion d'un réseau de base</li></ul>
+    </div>
+    <div class="rt-sub">
+      <div class="rt-sub-title">Planification</div>
+      <ul><li><em>(exemple d'expérience à préciser)</em></li></ul>
+    </div>
+  </div>
+
+</section>
+<div class="hero-pin" data-transition="slide">
+  <section class="hero">
+    <img class="bg-image" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1600&q=80" alt="Campus universitaire">
+    <div class="title">
+      <h1>Compétences transversales</h1>
+    </div>
+    <img class="wave wave-1" src="images/vague-1.png" alt="">
+    <img class="wave wave-2" src="images/vague-2.png" alt="">
+    <img class="mountain mountain-1" src="images/montagne-a-1.png" alt="">
+    <img class="mountain mountain-2" src="images/montagne-a-2.png" alt="">
+  </section>
+</div>
+
+<!-- ===================== COMPETENCES-TRANSVERSALES ===================== -->
+<section class="dark-transition" id="competences-transversales">
+  
+  <div class="rt-part">
+    <h3>Problèmes complexes</h3>
+    <p class="rt-intro">Compétences transversales « ADN » d'ingénieur UTT — Adoption d'une approche systémique et d'une posture ouverte et responsable, pour mener à bien les missions d'un ingénieur</p>
+    <div class="rt-sub">
+      <ul>
+        <li>Travaux pratiques pour différentes matières à l'UTT : PHYS11, EN01, PHYS02, PC00 (chimie, électronique et physique)</li>
+        <li>Technique de Génie Mécanique au Cégep de Sherbrooke, Québec, Canada</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="rt-part">
+    <h3>Gestion anticipative</h3>
+    <p class="rt-intro">Capacité à prévoir et organiser les ressources pour une meilleure efficacité.</p>
+    <div class="rt-sub">
+      <ul><li>Adidas — Vendeur de chaussures</li></ul>
+    </div>
+  </div>
+
+  <div class="rt-part">
+    <h3>Collaboration et communication</h3>
+    <p class="rt-intro">Capacité à collaborer, communiquer et se présenter en contexte professionnel.</p>
+    <div class="rt-sub">
+      <ul>
+        <li>UE SI10 — Formation à la communication écrite et orale</li>
+        <li>Rendus de projets oraux</li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+<div class="hero-pin" data-transition="zoom">
+  <section class="hero">
+    <img class="bg-image" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80" alt="Code sur un écran">
+    <div class="title">
+      <h1>Projet Jeux Vidéo</h1>
+    </div>
+    <img class="wave wave-1" src="images/nuage-1.png" alt="">
+    <img class="wave wave-2" src="images/nuage-2.png" alt="">
+    <img class="mountain mountain-1" src="images/montagne-b-1.png" alt="">
+    <img class="mountain mountain-2" src="images/montagne-b-2.png" alt="">
+  </section>
+</div>
+
+<!-- ===================== PROJET-JEUVIDEO-DETAIL ===================== -->
+<section class="dark-transition" id="projet-jeuvideo-detail">
+  
+  <div class="project-black">
+    <img src="https://estebanlooo.github.io/img/pocket-iperium-500x500.jpg.webp" alt="Projet jeu vidéo Pocket Imperium">
+    <p>Adaptation web d'un jeu de stratégie spatiale en JavaScript, avec gestion des tours et interface interactive.</p>
+  </div>
+
+</section>
+<div class="hero-pin" data-transition="slide">
+  <section class="hero">
+    <img class="bg-image" src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1600&q=80" alt="Fibre optique">
+    <div class="title">
+      <h1>Sécurité et Réseau</h1>
+    </div>
+    <img class="wave wave-1" src="images/vague-1.png" alt="">
+    <img class="wave wave-2" src="images/vague-2.png" alt="">
+    <img class="mountain mountain-1" src="images/montagne-a-1.png" alt="">
+    <img class="mountain mountain-2" src="images/montagne-a-2.png" alt="">
+  </section>
+</div>
+
+<!-- ===================== SECURITE-RESEAU-DETAIL ===================== -->
+<section class="dark-transition" id="securite-reseau-detail">
+  
+  <div class="project-black">
+    <img src="https://estebanlooo.github.io/img/root-me-678x381.jpg" alt="Challenges de cybersécurité Root-Me">
+    <p>Résolution de challenges CTF sur Root-Me : analyse réseau, failles web, cryptographie.</p>
+  </div>
+
+</section>
+<div class="hero-pin" data-transition="zoom">
+  <section class="hero">
+    <img class="bg-image" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80" alt="Code sur un écran">
+    <div class="title">
+      <h1>Projet Musical</h1>
+    </div>
+    <img class="wave wave-1" src="images/nuage-1.png" alt="">
+    <img class="wave wave-2" src="images/nuage-2.png" alt="">
+    <img class="mountain mountain-1" src="images/montagne-b-1.png" alt="">
+    <img class="mountain mountain-2" src="images/montagne-b-2.png" alt="">
+  </section>
+</div>
+
+<!-- ===================== PROJET-MUSICAL-DETAIL ===================== -->
+<section class="dark-transition" id="projet-musical-detail">
+  
+  <div class="project-black">
+    <img src="https://estebanlooo.github.io/img/Illustration_Compression.png" alt="Projet musical DJ">
+    <p>Production et performance événementielle, entre Ableton Live, sound design et Rekordbox.</p>
+  </div>
+
+</section>
+<div class="hero-pin" data-transition="slide">
+  <section class="hero">
+    <img class="bg-image" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80" alt="Code sur un écran">
+    <div class="title">
+      <h1>Projet Bash</h1>
+    </div>
+    <img class="wave wave-1" src="images/vague-1.png" alt="">
+    <img class="wave wave-2" src="images/vague-2.png" alt="">
+    <img class="mountain mountain-1" src="images/montagne-a-1.png" alt="">
+    <img class="mountain mountain-2" src="images/montagne-a-2.png" alt="">
+  </section>
+</div>
+
+<!-- ===================== PROJET-BASH-DETAIL ===================== -->
+<section class="dark-transition" id="projet-bash-detail">
+  
+  <div class="project-black">
+    <img src="https://estebanlooo.github.io/img/bash.jpg" alt="Script d'automatisation Bash">
+    <p>Automatisation de la gestion documentaire sous Linux : permissions et arborescences.</p>
+  </div>
+
+</section>
+<div class="hero-pin" data-transition="zoom">
+  <section class="hero">
+    <img class="bg-image" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80" alt="Code sur un écran">
+    <div class="title">
+      <h1>Jeux Vidéo</h1>
+    </div>
+    <img class="wave wave-1" src="images/nuage-1.png" alt="">
+    <img class="wave wave-2" src="images/nuage-2.png" alt="">
+    <img class="mountain mountain-1" src="images/montagne-b-1.png" alt="">
+    <img class="mountain mountain-2" src="images/montagne-b-2.png" alt="">
+  </section>
+</div>
+
+<!-- ===================== JEUXVIDEO-2-DETAIL ===================== -->
+<section class="dark-transition" id="jeuxvideo-2-detail">
+  
+  <div class="project-black">
+    <img src="https://estebanlooo.github.io/img/dopanew.png" alt="Jeu vidéo Dopanium">
+    <p>Shooter tactique où l'on infiltre une base en piratant des robots, développé sous Godot.</p>
+  </div>
+
 </section>
 
-<section id="parcours">
-    <h2>Parcours & Expériences</h2>
-    <div class="timeline-container">
-        <div class="timeline-column">
-            <h3>🎓 Formation</h3>
-            <div class="timeline-item">
-                <span class="timeline-date">Depuis Sept 2023</span>
-                <div class="timeline-title">Ingénieur Réseaux et Télécommunications</div>
-                <div class="timeline-loc">Université de Technologie de Troyes (UTT)</div>
-                <p class="timeline-desc">Spécialisation en architecture réseau et cybersécurité.</p>
-            </div>
-            <div class="timeline-item">
-                <span class="timeline-date">Janv - Juin 2025</span>
-                <div class="timeline-title">Technique de Génie Mécanique</div>
-                <div class="timeline-loc">Cégep de Sherbrooke, Québec</div>
-                <p class="timeline-desc">Semestre d'étude à l'étranger. Immersion technique et culturelle.</p>
-            </div>
-            <div class="timeline-item">
-                <span class="timeline-date">2023</span>
-                <div class="timeline-title">Baccalauréat Général (Mention TB)</div>
-                <div class="timeline-loc">Lycée Polyvalent les Lombards</div>
-            </div>
-        </div>
+<footer class="site-footer">© 2025 Esteban Thevenin. Tous droits réservés.</footer>
 
-        <div class="timeline-column">
-            <h3>💼 Expériences Pro</h3>
-            <div class="timeline-item">
-                <span class="timeline-date">Juil 2024 - Présent</span>
-                <div class="timeline-title">Auto-Entrepreneur (Platinium)</div>
-                <div class="timeline-loc">Projet Musical & Événementiel</div>
-                <p class="timeline-desc">DJing, production musicale et gestion de projet artistique.</p>
-            </div>
-            <div class="timeline-item">
-                <span class="timeline-date">Sept 2025 - Présent</span>
-                <div class="timeline-title">Responsable Événementiel</div>
-                <div class="timeline-loc">BDE UTT</div>
-                <p class="timeline-desc">Organisation des événements majeurs de la vie étudiante.</p>
-            </div>
-            <div class="timeline-item">
-                <span class="timeline-date">Juil - Août 2025</span>
-                <div class="timeline-title">Vendeur Conseil</div>
-                <div class="timeline-loc">Adidas, Troyes</div>
-                <p class="timeline-desc">Vente, gestion de stock et merchandising.</p>
-            </div>
-            <div class="timeline-item">
-                <span class="timeline-date">Juil 2024</span>
-                <div class="timeline-title">Stagiaire Ouvrier</div>
-                <div class="timeline-loc">Portec Industry</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section id="rt-skills">
-    <h2>Compétences Ingénieur RT</h2>
-    <div class="skills-grid-layout">
-        
-        <div class="skill-card">
-            <h3>Conception</h3>
-            <p class="skill-main-desc">RT - Modélisation et conception des architectures matérielles, des services ou des applications distribuées d une solution IT</p>
-            
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">RT - Conception - Elaboration solution</div>
-                <ul class="exp-list">
-                    <li>UE LO14 - Administration des systèmes Linux</li>
-                </ul>
-            </div>
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">RT - Conception - Proposition</div>
-                <ul class="exp-list">
-                    <li>UE MM01 - Multimédia, du projet à la réalisation</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <h3>Mise en œuvre</h3>
-            <p class="skill-main-desc">RT - Mise en œuvre d une solution IT à partir d une proposition de conception</p>
-            
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">RT - Mise en œuvre - Planification</div>
-                <ul class="exp-list">
-                    <li>UE MM01 - Multimédia, du projet à la réalisation - Projet de création et d'implémentation d'un site web HTML/CSS</li>
-                </ul>
-            </div>
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">RT - Mise en œuvre - Développement</div>
-                <ul class="exp-list">
-                    <li>UE LO14 - Administration des systèmes Linux</li>
-                    <li>UE NF06 - Programmation en C et Python : projet d'implémentation qui lit une base de données textuelle de clients pour charger dynamiquement leurs informations financières et personnelles dans la mémoire vive afin de pouvoir les utiliser.</li>
-                </ul>
-            </div>
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">RT - Mise en œuvre - Documentation</div>
-                <ul class="exp-list">
-                    <li>UE LO14</li>
-                    <li>UE NF06</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <h3>Exploitation</h3>
-            <p class="skill-main-desc">RT - Exploitation et maintenance en production d une solution IT</p>
-            
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">RT - Exploitation - Administration</div>
-                <ul class="exp-list">
-                    <li>UE LO14 : Administration des systèmes Linux</li>
-                    <li>UE RE14 : Réseaux d'entreprises avancés</li>
-                </ul>
-            </div>
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">RT - Exploitation - Supervision</div>
-                <ul class="exp-list">
-                    <li>Association HackUTT - Participation à des workshops d'introduction pratique à la cybersécurité</li>
-                </ul>
-            </div>
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">RT - Exploitation - Gestion dysfonctionnement</div>
-                <ul class="exp-list">
-                    <li>(Exemple d'expérience)</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <h3>Évolution</h3>
-            <p class="skill-main-desc">RT - Réalisation de l évolution d une solution IT et accompagnement des différents acteurs impliqués</p>
-            
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">RT - Evolution - Mise à jour</div>
-                <ul class="exp-list">
-                    <li>UE RE14 - Réseaux d'entreprises avancés - Travaux pratiques de configuration et gestion d'un réseau de base</li>
-                </ul>
-            </div>
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">RT - Evolution - Planification</div>
-                <ul class="exp-list">
-                    <li>(Exemple d'expérience)</li>
-                </ul>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<section id="transversales">
-    <h2>Compétences Transversales</h2>
-    <div class="skills-grid-layout" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-        
-        <div class="skill-card">
-            <h3>Problèmes Complexes</h3>
-            <p class="skill-main-desc">Compétences transversales « ADN » d’ingénieur UTT - Adoption d’une approche systémique et d’une posture ouverte et responsable, pour mener à bien les missions d’un ingénieur</p>
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">Formation ingénieur - Comp. Transversales - Problèmes complexes</div>
-                <ul class="exp-list">
-                    <li>Travaux Pratiques pour différentes matières à l'UTT : PHYS11, EN01, PHYS02, PC00 (Chimie, électronique et physique)</li>
-                    <li>Technique de Genie Mécanique au Cégep de Sherbrooke, Quebec, Canada</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <h3>Gestion Anticipative</h3>
-            <p class="skill-main-desc">Capacité à prévoir et organiser les ressources pour une meilleure efficacité.</p>
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">Formation ingénieur - Comp. Transversales - Gestion anticipative</div>
-                <ul class="exp-list">
-                    <li>Adidas : Vendeur de chaussure</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="skill-card">
-            <h3>Collaboration et communication</h3>
-            <p class="skill-main-desc">Capacité à collaborer, communiquer et se présenter en contexte professionnel.</p>
-            <div class="sub-skill-block">
-                <div class="sub-skill-title">Formation ingénieur - Comp. Transversales - Collaboration et communication</div>
-                <ul class="exp-list">
-                    <li>UE SI10 - Formation à la communication écrite et orale</li>
-                    <li>Rendus de projets oraux</li>
-                </ul>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<section id="projets">
-    <h2>Mes Projets</h2>
-    <div class="projects-grid">
-        
-        <div class="project-static-card">
-            <div class="project-image"><img src="img/pocket-iperium-500x500.jpg.webp" alt="Jeu Vidéo"></div>
-            <h3>Projet Jeux Vidéo</h3>
-            <p class="project-desc-intro">Adaptation numérique du jeu de stratégie spatiale Pocket Imperium en JavaScript.</p>
-            
-            <p>Développement d'une adaptation web du jeu. Gestion POO, logique tour par tour, et création d'une interface interactive.</p>
-            <br>
-            <h4>Compétences :</h4>
-            <ul>
-                <li>JavaScript (ES6), HTML5, CSS3</li>
-                <li>Modélisation UML (Lucidchart)</li>
-                <li>Algorithmique de jeu (gestion des tours et des actions)</li>
-            </ul>
-        </div>
-
-        <div class="project-static-card">
-            <div class="project-image"><img src="img/root-me-678x381.jpg" alt="Sécurité"></div>
-            <h3>Sécurité & Réseaux</h3>
-            <p class="project-desc-intro">Formation pratique et mise en application des concepts de cybersécurité via la plateforme Root-Me.</p>
-            
-            <p>Résolution de challenges CTF (Capture The Flag) pour l'apprentissage pratique de la cybersécurité.</p>
-            <br>
-            <h4>Domaines abordés :</h4>
-            
-            <ul>
-                <li>Réseau (Analyse de paquets avec Wireshark, TCP/IP)</li>
-                <li>Web Client/Serveur (Injection SQL - SQLi, Cross-Site Scripting - XSS)</li>
-                <li>Cryptographie et Stéganographie</li>
-            </ul>
-        </div>
-
-        <div class="project-static-card">
-            <div class="project-image"><img src="img/Illustration_Compression.png" alt="Musique"></div>
-            <h3>Projet Musical (DJ)</h3>
-            <p class="project-desc-intro">Projet auto-entrepreneurial alliant production et performance musicale événementielle.</p>
-            
-            <p>Ce projet développe ma créativité, ma rigueur technique et mes compétences en gestion de projet artistique.</p>
-            <br>
-            <h4>Outils et Compétences :</h4>
-            <ul>
-                <li>Production : Ableton Live, Sound Design (Serum, VSTs)</li>
-                <li>Performance : Utilisation professionnelle de Rekordbox et matériel DJ</li>
-                <li>Gestion d'identité numérique et communication événementielle</li>
-            </ul>
-        </div>
-
-        <div class="project-static-card">
-            <div class="project-image"><img src="img/bash.jpg" alt="Bash"></div>
-            <h3>Projet Bash</h3>
-            <p class="project-desc-intro">serveur d’archives en bash sous linux</p>
-            
-            <p>Automatisation de la gestion documentaire via un script Bash . Gestion des permissions et des arborescences sous Linux.</p>
-            <br>
-            <h4>Outils et Compétences :</h4>
-            <ul>
-                <li>Production : Linux, VS Code</li>
-            </ul>
-        </div>
-
-        <div class="project-static-card">
-            <div class="project-image"><img src="img/dopanew.png" alt="Dopanium"></div>
-            <h3>Jeux Video</h3>
-            <p class="project-desc-intro">Shooter tactique & Hacking systémique</p>
-            
-            <p>Infiltrez une base ennemie en piratant le processeur des robots. 
-            Un monologue intérieur immersif guide le joueur à travers une mission 
-            où chaque tir et chaque seconde comptent.</p>
-            <br>
-            <h4>Outils et Compétences :</h4>
-            <ul>
-                <li>Production : Godot, Pixel Art, libresprite, Git/Github</li>
-                <li>Notion de GameDesign</li>
-            </ul>
-        </div>
-
-    </div>
-</section>
-
-<footer>
-    <p>&copy; 2025 THEVENIN Esteban. Tous droits réservés.</p>
-</footer>
-
-<script>
-    // Particules simplifiées
-    const pContainer = document.getElementById('particles');
-    for(let i=0; i<15; i++) {
-        let p = document.createElement('div');
-        p.className = 'particle';
-        p.style.width = Math.random()*3+1+'px';
-        p.style.height = p.style.width;
-        p.style.left = Math.random()*100+'%';
-        p.style.top = Math.random()*100+'%';
-        p.style.animationDelay = Math.random()*20+'s';
-        pContainer.appendChild(p);
-    }
-
-    // Fonctionnalité du Menu Hamburger
-    const navSlide = () => {
-        const burger = document.querySelector('.burger');
-        // On cible la liste UL à laquelle j'ai ajouté la classe nav-links dans le HTML
-        const nav = document.querySelector('.nav-links'); 
-        const navLinks = document.querySelectorAll('.nav-links li');
-
-        burger.addEventListener('click', () => {
-            // Toggle Nav
-            nav.classList.toggle('nav-active');
-            
-            // Animate Links
-            navLinks.forEach((link, index) => {
-                // Si l'animation est déjà active (menu ouvert), on la réinitialise à la fermeture
-                if (nav.classList.contains('nav-active')) {
-                    // On utilise les keyframes définies dans le CSS pour l'effet de fade-in
-                    link.style.animation = `navLinkFade 0.5s ease forwards ${index / 7 + 0.3}s`;
-                } else {
-                    link.style.animation = ''; // Réinitialisation de l'animation lors de la fermeture
-                }
-            });
-
-            // Burger Animation
-            burger.classList.toggle('toggle');
-        });
-        
-        // Fermeture du menu si un lien est cliqué
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                nav.classList.remove('nav-active');
-                burger.classList.remove('toggle');
-                navLinks.forEach(l => l.style.animation = '');
-            });
-        });
-    }
-
-    navSlide();
-
-
-    // Gestion du texte dynamique (version courte ou longue)
-    if (window.innerWidth <= 768) {
-        // Sur mobile, on affiche la version courte (qui n'a pas l'animation de frappe)
-        const desktopText = document.querySelector('.typing-text-desktop');
-        const mobileText = document.querySelector('.typing-text-mobile');
-        // Les styles CSS gèrent déjà l'affichage, mais cette partie du JS assure 
-        // la compatibilité et permet de désactiver l'animation de frappe sur mobile.
-        if (desktopText) desktopText.style.display = 'none';
-        if (mobileText) mobileText.style.display = 'inline-block';
-    }
-
-
-    // Bouton CTA pour défilement
-    document.querySelector('.cta-button').addEventListener('click', () => {
-        document.querySelector('#parcours').scrollIntoView({
-            behavior: 'smooth'
-        });
-    });
-</script>
+<script src="script.js?v=5"></script>
 
 </body>
 </html>
